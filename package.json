@@ -1,0 +1,49 @@
+{
+  "name": "@octopuscms/paperclip-plugin",
+  "version": "1.0.0",
+  "description": "Paperclip AI plugin that bridges companies and autonomous agents to multiple OctopusCMS instances via MCP Streamable HTTP (/api/mcp).",
+  "type": "module",
+  "main": "./dist/worker.js",
+  "types": "./dist/worker.d.ts",
+  "paperclip": {
+    "manifest": "./dist/manifest.js"
+  },
+  "exports": {
+    ".": "./dist/worker.js",
+    "./manifest": "./dist/manifest.js",
+    "./ui": "./dist/ui/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ./scripts/bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@paperclipai/plugin-sdk": "^2026.1207.0",
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.23",
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "paperclip",
+    "paperclip-plugin",
+    "octopuscms",
+    "mcp",
+    "cms",
+    "ai-agents"
+  ],
+  "license": "MIT"
+}
