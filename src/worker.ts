@@ -60,6 +60,9 @@ async function resolveSiteToken(
   if (!site.tokenSecretRef) {
     throw new Error(`Site "${site.siteId}" não possui tokenSecretRef configurado.`);
   }
+  if (typeof site.tokenSecretRef === "string" && site.tokenSecretRef.trim().startsWith("octo_mcp_")) {
+    return site.tokenSecretRef.trim();
+  }
   const resolved = await ctx.secrets.resolve(site.tokenSecretRef as any, {
     companyId,
     configPath: `sites.${site.siteId}.tokenSecretRef`,

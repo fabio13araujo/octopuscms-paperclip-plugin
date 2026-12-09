@@ -37,16 +37,19 @@ install_via_cli() {
     paperclipai plugin install "${INSTALL_DIR}" && return 0
   fi
 
-  for dir in "${PAPERCLIP_HOME:-}" "/root/paperclip" "/app" "$(pwd)"; do
+  for dir in "${PAPERCLIP_HOME:-}" "/app" "/root/paperclip" "$(pwd)"; do
     [ -n "$dir" ] || continue
     if [ -f "$dir/cli/dist/index.js" ]; then
       node "$dir/cli/dist/index.js" plugin install "${INSTALL_DIR}" && return 0
+    fi
+    if [ -f "$dir/cli/src/index.ts" ] && [ -x "$dir/node_modules/.bin/tsx" ]; then
+      (cd "$dir" && "$dir/node_modules/.bin/tsx" cli/src/index.ts plugin install "${INSTALL_DIR}") && return 0
     fi
     if [ -f "$dir/packages/cli/dist/index.js" ]; then
       node "$dir/packages/cli/dist/index.js" plugin install "${INSTALL_DIR}" && return 0
     fi
     if [ -f "$dir/package.json" ] && command -v pnpm >/dev/null 2>&1; then
-      (cd "$dir" && pnpm paperclipai plugin install "${INSTALL_DIR}") && return 0
+      (cd "$dir" && pnpm --filter paperclipai exec tsx src/index.ts plugin install "${INSTALL_DIR}") && return 0
     fi
   done
 

@@ -55,9 +55,8 @@ const manifest: PaperclipPluginManifestV1 = {
             },
             tokenSecretRef: {
               type: "string",
-              title: "Secret do Token MCP (octo_mcp_*)",
-              description: "Referência de Secret do Paperclip com o token octo_mcp_*",
-              format: "secret_ref",
+              title: "Token MCP (octo_mcp_*) ou Secret Ref",
+              description: "Cole seu token octo_mcp_* do OctopusCMS ou informe uma referência de Secret do Paperclip",
             },
             isDefault: {
               type: "boolean",
@@ -73,7 +72,6 @@ const manifest: PaperclipPluginManifestV1 = {
               type: "number",
               title: "Timeout HTTP (ms)",
               default: 20000,
-              "x-paperclip-advanced": true,
             },
           },
         },
