@@ -16,7 +16,7 @@ Se o seu Paperclip roda em container Docker no **Dokploy**, você **não** preci
 Abra o **Terminal** do serviço do Paperclip no painel do Dokploy e execute:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fabio13araujo/octopuscms/main/packages/paperclip-plugin-octopuscms/scripts/install-dokploy.sh | sh
+curl -fsSL https://raw.githubusercontent.com/fabio13araujo/octopuscms-paperclip-plugin/main/scripts/install-dokploy.sh | sh
 ```
 
 ### 2. Manter o plugin após Redeploys no Dokploy
@@ -25,7 +25,7 @@ Para o plugin não desaparecer quando você atualizar a imagem ou fizer *redeplo
 - **Opção A — Volume Persistente (Recomendado):** No serviço do Paperclip no Dokploy → **Advanced → Mounts**, garanta que o diretório de dados/plugins do Paperclip (ex.: `/paperclip` ou `/root/.paperclip`, conforme a imagem usada) esteja montado como **Volume** persistente.
 - **Opção B — Auto-instalação no Startup:** No campo **Command / Startup** do serviço no Dokploy (ou no `entrypoint`), execute o instalador antes de iniciar o Paperclip para garantir que todo container novo já suba com a versão mais recente do plugin:
   ```sh
-  sh -c 'curl -fsSL https://raw.githubusercontent.com/fabio13araujo/octopuscms/main/packages/paperclip-plugin-octopuscms/scripts/install-dokploy.sh | sh && exec <comando-original-do-paperclip>'
+  sh -c 'curl -fsSL https://raw.githubusercontent.com/fabio13araujo/octopuscms-paperclip-plugin/main/scripts/install-dokploy.sh | sh && exec <comando-original-do-paperclip>'
   ```
 
 ---

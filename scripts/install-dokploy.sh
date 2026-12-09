@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-RELEASE_URL="${OCTOPUS_PAPERCLIP_RELEASE_URL:-https://github.com/fabio13araujo/octopuscms/releases/download/paperclip-plugin-latest/octopuscms-paperclip-plugin.tgz}"
+RELEASE_URL="${OCTOPUS_PAPERCLIP_RELEASE_URL:-https://github.com/fabio13araujo/octopuscms-paperclip-plugin/releases/download/paperclip-plugin-latest/octopuscms-paperclip-plugin.tgz}"
 INSTALL_DIR="${OCTOPUS_PAPERCLIP_PLUGIN_DIR:-/tmp/octopuscms-paperclip-plugin}"
 TARBALL_PATH="${INSTALL_DIR}/octopuscms-paperclip-plugin.tgz"
 
