@@ -8,7 +8,29 @@ Plugin oficial para conectar empresas e agentes autônomos do **Paperclip** ([`p
 - **Segurança com Secrets:** Tokens `octo_mcp_*` ficam armazenados no cofre de *Secrets* do Paperclip (`tokenSecretRef`) e são resolvidos apenas em memória via `ctx.secrets.resolve(...)`.
 - **Painel UI no Paperclip:** Página dedicada (`OctopusCMS MCP`) e widget no Dashboard para testar conexões e rodar auditoria de Saúde do Site (`octopus_run_site_health_audit`).
 
-## Build e Instalação Local no Paperclip
+## Instalação no Dokploy (1 Comando + Persistência em Redeploys)
+
+Se o seu Paperclip roda em container Docker no **Dokploy**, você **não** precisa clonar este repositório nem ter conta no `npmjs.com`. O GitHub Actions gera automaticamente o tarball pré-compilado `octopuscms-paperclip-plugin.tgz` em Releases.
+
+### 1. Instalar com 1 comando no Terminal do Dokploy
+Abra o **Terminal** do serviço do Paperclip no painel do Dokploy e execute:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/fabio13araujo/octopuscms/main/packages/paperclip-plugin-octopuscms/scripts/install-dokploy.sh | sh
+```
+
+### 2. Manter o plugin após Redeploys no Dokploy
+Para o plugin não desaparecer quando você atualizar a imagem ou fizer *redeploy* do Paperclip no Dokploy, escolha uma das opções abaixo:
+
+- **Opção A — Volume Persistente (Recomendado):** No serviço do Paperclip no Dokploy → **Advanced → Mounts**, garanta que o diretório de dados/plugins do Paperclip (ex.: `/paperclip` ou `/root/.paperclip`, conforme a imagem usada) esteja montado como **Volume** persistente.
+- **Opção B — Auto-instalação no Startup:** No campo **Command / Startup** do serviço no Dokploy (ou no `entrypoint`), execute o instalador antes de iniciar o Paperclip para garantir que todo container novo já suba com a versão mais recente do plugin:
+  ```sh
+  sh -c 'curl -fsSL https://raw.githubusercontent.com/fabio13araujo/octopuscms/main/packages/paperclip-plugin-octopuscms/scripts/install-dokploy.sh | sh && exec <comando-original-do-paperclip>'
+  ```
+
+---
+
+## Build e Instalação Local (Desenvolvimento)
 
 ```bash
 cd packages/paperclip-plugin-octopuscms
