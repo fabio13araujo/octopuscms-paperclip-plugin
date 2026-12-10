@@ -3,7 +3,7 @@ import type { PaperclipPluginManifestV1 } from "@paperclipai/plugin-sdk";
 const manifest: PaperclipPluginManifestV1 = {
   id: "octopuscms.mcp-bridge",
   apiVersion: 1,
-  version: "1.0.0",
+  version: "1.0.1",
   displayName: "OctopusCMS MCP Bridge",
   description:
     "Conecta agentes e companhias do Paperclip a múltiplas instâncias do OctopusCMS via MCP Streamable HTTP (/api/mcp) com descoberta dinâmica de ferramentas, Multi-Site e controle pelo Editability Gatekeeper.",

@@ -21,6 +21,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          registry-url: "https://registry.npmjs.org"
           cache: "npm"
           cache-dependency-path: package-lock.json
 
@@ -36,7 +37,24 @@ jobs:
       - name: Build plugin bundles
         run: npm run build
 
-      - name: Pack tarball
+      - name: Publish to npm (when NPM_TOKEN is configured and version is new)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "NPM_TOKEN not configured; skipping npm publish."
+            exit 0
+          fi
+          PKG_NAME=$(node -p "require('./package.json').name")
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if npm view "${PKG_NAME}@${PKG_VERSION}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${PKG_VERSION} already published on npm; skipping."
+          else
+            npm publish --access public
+            echo "✅ Published ${PKG_NAME}@${PKG_VERSION} to npm!"
+          fi
+
+      - name: Pack tarball for GitHub Release
         run: |
           TARBALL=$(npm pack --silent | tail -n 1)
           mv "$TARBALL" octopuscms-paperclip-plugin.tgz
@@ -52,5 +70,5 @@ jobs:
           else
             gh release create "$TAG" octopuscms-paperclip-plugin.tgz \
               --title "OctopusCMS Paperclip Plugin (Latest)" \
-              --notes "Pacote pré-compilado do @octopuscms/paperclip-plugin para instalação direta no Paperclip / Dokploy."
+              --notes "Pacote pré-compilado do paperclip-plugin-octopuscms para instalação direta no Paperclip / Dokploy."
           fi

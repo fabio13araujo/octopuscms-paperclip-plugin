@@ -1,6 +1,6 @@
 {
-  "name": "@octopuscms/paperclip-plugin",
-  "version": "1.0.0",
+  "name": "paperclip-plugin-octopuscms",
+  "version": "1.0.1",
   "description": "Paperclip AI plugin that bridges companies and autonomous agents to multiple OctopusCMS instances via MCP Streamable HTTP (/api/mcp).",
   "type": "module",
   "main": "./dist/worker.js",
@@ -8,6 +8,14 @@
   "paperclip": {
     "manifest": "./dist/manifest.js"
   },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fabio13araujo/octopuscms-paperclip-plugin.git"
+  },
+  "homepage": "https://github.com/fabio13araujo/octopuscms-paperclip-plugin#readme",
   "exports": {
     ".": "./dist/worker.js",
     "./manifest": "./dist/manifest.js",
@@ -18,7 +26,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node ./scripts/bundle.mjs",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node ./scripts/bundle.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },
